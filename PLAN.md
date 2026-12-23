@@ -17,16 +17,17 @@ DAWN is a local-first, aggregate disease-pattern surveillance and early-warning 
 - [x] Installation, operation, configuration, architecture, deployment posture, limitations, and troubleshooting are documented.
 - [x] CI is configured for Ruff lint checks, tests, packaging, CLI smoke checks, and sample execution across Python 3.11–3.15.
 - [x] No credentials, patient identifiers, or individual-level health records are added.
-- [ ] A fresh remote clone and Git tag/release are completed when the available execution and repository interfaces permit them.
+- [ ] Latest GitHub Actions matrix completes successfully across Python 3.11–3.15.
+- [ ] A signed or annotated Git release tag is created when a tag-capable repository interface is available.
 
 ## Prioritized milestones
 
-1. **P0 - Preserve and inspect:** record the original revision, inspect repository contents/history, and establish baseline behavior. Complete; the original commit is preserved on the backup-before-agent branch.
+1. **P0 - Preserve and inspect:** record the original revision, inspect repository contents/history, and establish baseline behavior. Complete; the original commit is preserved on the `backup-before-agent` branch.
 2. **P1 - Core engine:** implement strict CSV validation, weekly aggregation, rolling baselines, and explainable alert statuses. Complete.
 3. **P2 - Runtime interface:** implement CLI, configuration via flags/environment variables, and CSV/JSON report generation. Complete.
-4. **P3 - Quality:** add unit and end-to-end CLI tests; run compile, package-install, sample, and test checks. Complete locally on Python 3.13; CI matrix results pending after push.
+4. **P3 - Quality:** add unit and end-to-end CLI tests; run compile, package-install, sample, and test checks. Complete locally on Python 3.13; latest remote matrix is being verified.
 5. **P4 - Delivery:** add CI, synthetic data, security guidance, architecture/data dictionary, README, changelog, environment example, and ignore rules. Complete.
-6. **P5 - Verification:** verify the resulting GitHub tree and CI status; perform clean-checkout validation and tag a release where tooling permits. In progress; clone DNS and tag API limitations are recorded in PROGRESS.md.
+6. **P5 - Verification and release:** GitHub Actions must pass on the current main head. The runtime could not resolve github.com for a separate manual clone; Actions does perform a fresh checkout. Release tagging remains pending because the available GitHub connector exposes no tag-creation operation.
 
 ## Design decisions
 
