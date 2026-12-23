@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Iterable
 from datetime import date, timedelta
 from math import sqrt
-from collections.abc import Iterable
 
 from .models import Observation, SurveillanceConfig, SurveillanceSignal
 
