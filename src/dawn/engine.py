@@ -78,7 +78,7 @@ def analyze(
             if historical_result_count > max_historical_results:
                 raise ValueError(
                     f"historical analysis would produce more than "
-                    f"{MAX_HISTORICAL_RESULTS:,} results; narrow the date range "
+                    f"{max_historical_results:,} results; narrow the date range "
                     "or use the default latest-week mode"
                 )
             week_indices = range(week_count)
