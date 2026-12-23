@@ -5,49 +5,50 @@ _Last updated: 2026-12-23_
 ## Current state
 
 - Repository: `ATULPANDEYIITR/DAWN_Disease_Pattern_Surveillance_and_Early_Warning_Network`.
-- Default branch: `main`. Read/write access and administrative permissions were verified.
+- Default branch: `main`; read/write access and administrative permissions were verified.
 - Original main revision: `05bf6ed01d20b992533455fa1471887790526ba5`.
-- Original revision preserved at remote branch `backup-before-agent`; this is a branch, not a Git tag.
-- Latest code commit at the time of this log: `f301f00d9499b900e712ba38570c3fb4cdefaaeb`.
-- Initial repository contained only five files: `.gitignore`, `CMakeLists.txt`, `README.md`, `main.cpp`, and `main.py`. Both application entry points were initialization stubs.
-- No initial issues, pull requests, Actions workflows, or branch rulesets were found.
+- Original revision remains preserved on remote branch `backup-before-agent`.
+- Latest implementation commit: `6ce07ac2a1f00386a05f0f5826568bb525c564b0`.
+- Initial project was a five-file placeholder with Python/C++ initialization examples, no tests, and no CI.
 
-## Completed work
+## Completed implementation
 
-- [x] Verified repository read/write access and default branch.
-- [x] Created and verified the `backup-before-agent` branch at the original commit.
-- [x] Inspected the initial tree, README, source, CMake configuration, recent commits, issues, PRs, branches, and rulesets.
-- [x] Added this plan and progress log.
-- [x] Replaced the placeholder with a Python 3.11+ package implementing strict aggregate CSV validation, weekly aggregation, rolling baselines, screening thresholds, and explainable statuses.
-- [x] Added CLI commands, environment-variable defaults, CSV/JSON reports, atomic report writes, and a synthetic example dataset.
-- [x] Added 21 unit and CLI integration tests.
-- [x] Added GitHub Actions CI for Python 3.11–3.15, Ruff, packaging, compile checks, tests, CLI help, and sample execution.
-- [x] Added README setup/usage/configuration/architecture/deployment/troubleshooting guidance, CHANGELOG, SECURITY, architecture and data dictionary docs, `.env.example`, and Python-oriented `.gitignore`.
-- [x] Removed the unused C++ hello-world and CMake scaffolding. Python is the one supported runtime.
-- [x] Pushed all changes directly to `main` using fast-forward updates; no force-push or history rewrite.
-- [x] Reviewed the local staged diff, whitespace checks, and secret scan before publishing. No credentials were found.
-- [x] Local verification on Python 3.13: compileall passes; 21/21 tests pass; editable installation and wheel build pass; a fresh virtual environment installs the wheel and passes `pip check`; the CLI help and example command run.
-- [x] Synthetic example produces one HIGH screening alert from five input rows.
+- [x] Replaced the placeholder with a Python 3.11+ local-first aggregate disease-surveillance package.
+- [x] Added strict aggregate CSV validation, weekly grouping, rolling baselines, and transparent screening statuses.
+- [x] Added CLI configuration, environment-variable defaults, CSV/JSON reports, and atomic per-file report writing.
+- [x] Added synthetic sample data and documented operating limits.
+- [x] Added 27 unit/integration test cases across the engine, input validation, reports, and CLI.
+- [x] Added CI for Python 3.11–3.15 with Ruff, wheel build, compile, tests, CLI help, and sample execution.
+- [x] Added README, changelog, security policy, architecture, data dictionary, `.env.example`, `.gitignore`, PLAN.md, and this log.
+- [x] Removed unused C++/CMake scaffolding so Python is the single supported application runtime.
+- [x] Optimized latest-only analysis to evaluate one week per series directly rather than walking every intervening calendar week.
+- [x] Capped input CSV files at 25 MiB and 100,000 data rows.
+- [x] Capped `--all-weeks` output at 100,000 weekly results per run.
+- [x] Added safe handling for dates at the supported calendar boundaries and clear rejection when a date cannot be normalized to a Monday-start week.
+- [x] Added regression tests for extreme dates, sparse calendar ranges, CSV size/row caps, and argument validation.
+- [x] Pushed all changes directly to `main` using fast-forward commits; no force push or history rewrite.
 
-## CI status
+## Verification status
 
-- CI workflow: `.github/workflows/ci.yml` (enabled).
-- Run #1 failed because a test-file indentation defect was introduced during source transfer. Corrected in commit `6f541a57d562d2906aa01869db9d9aa99981d502`.
-- Run #2 then reported Ruff import-order and style findings. Addressed in commit `23de82a394d28ef023d0c6cc4131c9b3cf21c6e6`.
-- Run #3 narrowed the lint failure to the order of one standard-library import. Corrected in commit `f301f00d9499b900e712ba38570c3fb4cdefaaeb`.
-- Run #4 for the latest code commit was queued when this file was updated. Final all-version CI success is not yet established.
+- Earlier local verification on Python 3.13 passed: 21/21 then-existing tests, compile check, editable installation, wheel build, isolated wheel installation, `pip check`, CLI help, and synthetic example execution.
+- GitHub Actions run #4 (`f301f00`) passed all five Python versions.
+- GitHub Actions run #5 (`e8e1156`) passed all five Python versions.
+- Runs #6–#8 exposed lint/name issues in successive intermediate refinement commits. These were inspected from runner logs and corrected in later commits.
+- Current HEAD is `6ce07ac2a1f00386a05f0f5826568bb525c564b0`.
+- Run #9 is the verification run for the current code commit. It was queued when this log was written; no pass result is claimed for the new 27-test suite until that run completes.
+- The current GitHub tree and source files were re-read after the push. The stale limit constant is absent, the local limit variable is referenced, and the CSV fixtures contain normal newline escapes.
 
 ## Decisions and limitations
 
-- Python 3.11+ is the minimum supported runtime. Python 3.10 reached end of life in October 2026.
-- Inputs are aggregate-only. Unknown fields are rejected to reduce accidental ingestion of personal health information.
-- The thresholds are transparent screening heuristics, not validated outbreak definitions or calibrated probabilities.
-- No hosted deployment was configured. DAWN is a local CLI, no hosting target was supplied, and no deployment credentials exist.
-- A standalone `git clone` from this runtime failed because DNS resolution for `github.com` was unavailable. GitHub Actions has successfully checked out the remote repository for its jobs; the current matrix result is pending.
-- The available GitHub connector has no tag/release-creation operation. The original state is protected by the `backup-before-agent` branch, but the requested `backup-before-agent` tag and a release tag have not been created.
+- Input is aggregate-only. Unknown CSV columns are rejected; patient identifiers, clinical notes, and individual-level health records are outside the data contract.
+- Alert thresholds are heuristic screening rules, not calibrated probabilities or validated outbreak definitions.
+- No cloud deployment was configured: DAWN is a local CLI and no hosting target or deployment credentials were supplied.
+- A separate manual clone from this runtime failed because DNS could not resolve `github.com`; GitHub Actions performs its own clean checkout.
+- The available GitHub connector does not provide a tag/release-creation operation. The original revision is preserved on `backup-before-agent`, but the requested tag and a release tag remain uncreated.
+- The repository had no existing license file or metadata; licensing remains unchanged.
 
-## Pending / next steps
+## Pending
 
-- [ ] Confirm GitHub Actions run #4 on the latest code commit completes successfully across Python 3.11–3.15.
-- [ ] Create the requested backup and release tags when a tag-capable Git interface is available.
-- [ ] Configure hosted deployment only if a supported target and explicit credentials/requirements are provided.
+- [ ] Confirm CI run #9 (latest implementation commit) passes all matrix jobs, or correct any newly reported issue.
+- [ ] Create backup and release tags when a tag-capable Git interface is available.
+- [ ] Revisit deployment only if a suitable hosting target and requirements are supplied.
