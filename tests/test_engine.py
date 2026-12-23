@@ -1,5 +1,5 @@
-from datetime import date, timedelta
 import unittest
+from datetime import date, timedelta
 
 from dawn.engine import analyze
 from dawn.models import Observation, SurveillanceConfig

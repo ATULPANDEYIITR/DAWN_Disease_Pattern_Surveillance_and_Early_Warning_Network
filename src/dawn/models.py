@@ -19,7 +19,7 @@ class Observation:
 
     def __post_init__(self) -> None:
         if not isinstance(self.observed_on, date) or isinstance(self.observed_on, datetime):
-            raise ValueError("observed_on must be a datetime.date, not a datetime")
+            raise TypeError("observed_on must be a datetime.date, not a datetime")
         if not isinstance(self.region, str) or not self.region.strip():
             raise ValueError("region must be a non-blank string")
         if not isinstance(self.disease, str) or not self.disease.strip():

@@ -2,15 +2,14 @@ import contextlib
 import csv
 import io
 import json
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 from dawn.cli import main
-from dawn.io import InputDataError, read_observations
-from dawn.models import SurveillanceConfig
 from dawn.engine import analyze
-from dawn.io import write_reports
+from dawn.io import InputDataError, read_observations, write_reports
+from dawn.models import SurveillanceConfig
 
 
 class InputValidationTests(unittest.TestCase):

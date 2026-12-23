@@ -6,10 +6,10 @@ import csv
 import json
 import os
 import tempfile
+from collections.abc import Iterable
 from dataclasses import asdict
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
-from typing import Iterable
 
 from .models import Observation, SurveillanceConfig, SurveillanceSignal
 
@@ -140,7 +140,7 @@ def write_reports(
 
         _atomic_write(csv_path, lambda handle: _write_csv(handle, columns, rows))
         payload = {
-            "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
             "engine": "DAWN",
             "configuration": asdict(config),
             "record_count": len(rows),

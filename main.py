@@ -1,11 +1,11 @@
 """Compatibility entry point for running DAWN from a source checkout."""
 
-from pathlib import Path
+import importlib
 import sys
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
-
-from dawn.cli import main  # noqa: E402
+main = importlib.import_module("dawn.cli").main
 
 
 if __name__ == "__main__":

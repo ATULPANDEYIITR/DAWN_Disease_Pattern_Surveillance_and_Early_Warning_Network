@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import defaultdict
 from datetime import date, timedelta
 from math import sqrt
-from typing import Iterable
+from collections.abc import Iterable
 
 from .models import Observation, SurveillanceConfig, SurveillanceSignal
 
