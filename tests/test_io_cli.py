@@ -138,7 +138,7 @@ class ReportAndCliTests(unittest.TestCase):
                 code = main([str(input_path), "--output-dir", str(output_dir)])
             self.assertEqual(code, 0)
             self.assertTrue((output_dir / "signals.csv").is_file())
-           self.assertTrue((output_dir / "report.json").is_file())
+            self.assertTrue((output_dir / "report.json").is_file())
             self.assertIn("Alerts: 1", stdout.getvalue())
 
     def test_cli_returns_actionable_error_for_missing_file(self):
