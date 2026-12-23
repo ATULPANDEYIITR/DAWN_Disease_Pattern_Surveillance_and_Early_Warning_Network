@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Iterable
 from datetime import date, timedelta
 from math import sqrt
 
@@ -74,7 +73,7 @@ def analyze(
         week_count = (latest_week - first_week).days // 7 + 1
 
         if latest_only:
-            week_indices: Iterable[int] = (week_count - 1,)
+            week_indices: range | tuple[int] = (week_count - 1,)
         else:
             historical_result_count += week_count
             if historical_result_count > MAX_HISTORICAL_RESULTS:
