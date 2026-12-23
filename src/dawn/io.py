@@ -23,6 +23,8 @@ OPTIONAL_COLUMNS = {"population"}
 ALLOWED_COLUMNS = REQUIRED_COLUMNS | OPTIONAL_COLUMNS
 MAX_COUNT = 2_147_483_647
 MAX_POPULATION = 1_000_000_000_000
+MAX_INPUT_BYTES = 25 * 1024 * 1024
+MAX_INPUT_ROWS = 100_000
 
 
 def read_observations(path: str | Path) -> list[Observation]:
@@ -39,6 +41,10 @@ def read_observations(path: str | Path) -> list[Observation]:
     observations: list[Observation] = []
     try:
         with source.open("r", encoding="utf-8-sig", newline="") as handle:
+            if os.fstat(handle.fileno()).st_size > MAX_INPUT_BYTES:
+                raise InputDataError(
+                    f"input file exceeds the {MAX_INPUT_BYTES // (1024 * 1024)} MiB size limit"
+                )
             reader = csv.DictReader(handle)
             if not reader.fieldnames:
                 raise InputDataError("CSV is empty or has no header row")
@@ -61,6 +67,10 @@ def read_observations(path: str | Path) -> list[Observation]:
 
             reader.fieldnames = normalized
             for line_number, row in enumerate(reader, start=2):
+                if line_number - 1 > MAX_INPUT_ROWS:
+                    raise InputDataError(
+                        f"input exceeds the {MAX_INPUT_ROWS:,} data-row limit"
+                    )
                 if row is None or all(value is None or not str(value).strip() for value in row.values()):
                     continue
                 if None in row:

@@ -5,6 +5,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from dawn.cli import main
 from dawn.engine import analyze
@@ -82,6 +83,28 @@ class InputValidationTests(unittest.TestCase):
             )
             with self.assertRaisesRegex(InputDataError, "invalid date"):
                 read_observations(path)
+
+    def test_rejects_input_over_configured_row_limit(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = self.write_csv(
+                temporary,
+                "date,region,disease,cases\\n"
+                "2026-01-05,North,Respiratory,1\\n"
+                "2026-01-12,North,Respiratory,1\\n",
+            )
+            with patch("dawn.io.MAX_INPUT_ROWS", 1):
+                with self.assertRaisesRegex(InputDataError, "1 data-row limit"):
+                    read_observations(path)
+
+    def test_rejects_input_over_configured_file_size_limit(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = self.write_csv(
+                temporary,
+                "date,region,disease,cases\\n2026-01-05,North,Respiratory,1\\n",
+            )
+            with patch("dawn.io.MAX_INPUT_BYTES", 8):
+                with self.assertRaisesRegex(InputDataError, "size limit"):
+                    read_observations(path)
 
     def test_rejects_conflicting_population(self):
         with tempfile.TemporaryDirectory() as temporary:

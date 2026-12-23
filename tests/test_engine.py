@@ -97,6 +97,39 @@ class SurveillanceEngineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "conflicting population"):
             analyze(observations)
 
+    def test_rejects_dates_that_underflow_during_week_normalization(self):
+        observation = Observation(date(1, 1, 2), "North", "Respiratory", 1)
+        with self.assertRaisesRegex(ValueError, "cannot be normalized"):
+            analyze([observation])
+
+    def test_latest_week_at_calendar_upper_bound_is_analyzed(self):
+        first_monday = date(9999, 11, 29)
+        observations = [
+            Observation(first_monday + timedelta(weeks=index), "North", "Respiratory", 2)
+            for index in range(4)
+        ]
+        observations.append(
+            Observation(date(9999, 12, 31), "North", "Respiratory", 14)
+        )
+        signal = analyze(observations)[0]
+        self.assertEqual(signal.week_start, date(9999, 12, 27))
+        self.assertEqual(signal.status, "ALERT")
+
+    def test_latest_only_handles_sparse_extreme_date_ranges(self):
+        observations = [
+            Observation(date(1, 1, 1), "North", "Respiratory", 1),
+            Observation(date(9999, 12, 31), "North", "Respiratory", 10),
+        ]
+        result = analyze(observations)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0].week_start, date(9999, 12, 27))
+        with self.assertRaisesRegex(ValueError, "100,000 results"):
+            analyze(observations, latest_only=False)
+
+    def test_latest_only_argument_must_be_boolean(self):
+        with self.assertRaisesRegex(TypeError, "latest_only must be a bool"):
+            analyze(self.observations([1]), latest_only="true")
+
     def test_invalid_configuration_is_rejected(self):
         with self.assertRaises(ValueError):
             SurveillanceConfig(baseline_weeks=1)

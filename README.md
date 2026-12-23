@@ -14,6 +14,9 @@ DAWN is an early-warning aid. It does not diagnose individuals, confirm outbreak
 - Optional descriptive cases per 100,000 population.
 - CSV and JSON reports, written atomically.
 - Configuration through command-line options or environment variables.
+- Input guardrails: 25 MiB maximum CSV size and 100,000 data rows.
+- Historical output guardrail: at most 100,000 weekly results per run.
+- Latest-week analysis evaluates only the latest week per series, even when the input spans many years.
 - No database, network service, or runtime third-party dependency.
 
 ## Requirements
@@ -72,7 +75,7 @@ DAWN accepts a UTF-8 CSV with these columns:
 
 Column names are case-insensitive. Additional columns are rejected. Rows with the same region, disease, and calendar week are added together. Population values must be consistent for all records in the same region/week.
 
-**Do not provide patient-level data.** Names, contact details, patient or medical-record identifiers, clinical notes, and any other personal health information are outside the input contract. See docs/DATA_DICTIONARY.md for validation limits and output fields.
+**Do not provide patient-level data.** Names, contact details, patient or medical-record identifiers, clinical notes, and any other personal health information are outside the input contract. CSV files are limited to 25 MiB and 100,000 data rows per run. See docs/DATA_DICTIONARY.md for validation limits and output fields.
 
 ## Usage
 
@@ -85,7 +88,7 @@ Example with a longer baseline and stricter alert thresholds:
     dawn observations.csv --baseline-weeks 8 --minimum-cases 10
       --minimum-rate-ratio 2.5 --minimum-z-score 2.5 --output-dir reports
 
-By default, DAWN evaluates the latest available week for each region/disease series. Use --all-weeks to produce results for every observed week, including INSUFFICIENT_BASELINE rows for early weeks without enough history.
+By default, DAWN evaluates only the latest available week for each region/disease series, without walking the full calendar span. Use --all-weeks to produce results for every calendar week in each observed series, including INSUFFICIENT_BASELINE rows for early weeks without enough history. Historical mode is capped at 100,000 output rows per run; narrow the date range if the limit is reached.
 
 ## Configuration
 

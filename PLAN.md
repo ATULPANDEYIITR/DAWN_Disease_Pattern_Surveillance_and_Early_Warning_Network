@@ -17,6 +17,7 @@ DAWN is a local-first, aggregate disease-pattern surveillance and early-warning 
 - [x] Installation, operation, configuration, architecture, deployment posture, limitations, and troubleshooting are documented.
 - [x] CI is configured for Ruff lint checks, tests, packaging, CLI smoke checks, and sample execution across Python 3.11–3.15.
 - [x] No credentials, patient identifiers, or individual-level health records are added.
+- [x] CSV ingestion and historical output have explicit resource limits; latest-only analysis avoids walking unused calendar history.
 - [ ] Latest GitHub Actions matrix completes successfully across Python 3.11–3.15.
 - [ ] A signed or annotated Git release tag is created when a tag-capable repository interface is available.
 
@@ -34,6 +35,8 @@ DAWN is a local-first, aggregate disease-pattern surveillance and early-warning 
 - Python 3.11+ and the standard library are the only runtime requirements. CSV, dates, validation, aggregation, and report generation do not require a network service or database.
 - The initial C++ hello-world and CMake scaffold were removed because they did not implement the project workflow and would imply an unsupported second runtime. Python is the single supported application runtime.
 - Inputs are aggregate counts only. The tool does not accept patient identifiers or clinical notes and rejects unknown CSV columns.
+- CSV ingestion is capped at 25 MiB and 100,000 data rows; historical output is capped at 100,000 weekly results per run.
+- Latest-only analysis evaluates one week per series directly, avoiding iteration through a long unused calendar span.
 - Baselines use the previous N calendar weeks for each region/disease series. Missing weeks inside the observed period count as zero; weeks before a series begins are not inferred.
 - A signal requires all configured thresholds to be met. Scores are screening indicators, not calibrated probabilities.
 - Population is optional and is used only to calculate a descriptive weekly incidence per 100,000.

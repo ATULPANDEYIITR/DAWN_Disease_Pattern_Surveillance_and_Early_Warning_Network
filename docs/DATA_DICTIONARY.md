@@ -12,7 +12,7 @@ The input is UTF-8 CSV with one header row. Column names are case-insensitive an
 | `cases` | Yes | Integer | Aggregate count from 0 through 2,147,483,647 |
 | `population` | No | Integer | Positive population up to 1,000,000,000,000; must be consistent within a region/week |
 
-Rows for the same region, disease, and calendar week are added together. Unknown columns are rejected. Do not include names, addresses, medical record numbers, patient IDs, free-text notes, or individual-level records.
+Rows for the same region, disease, and calendar week are added together. Unknown columns are rejected. A file is limited to 25 MiB and 100,000 data rows. Historical mode is limited to 100,000 output weeks across all series; latest-only mode emits one row per series. Do not include names, addresses, medical record numbers, patient IDs, free-text notes, or individual-level records.
 
 ## Status values
 
