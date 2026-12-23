@@ -3,13 +3,11 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Iterable
 from datetime import date, timedelta
 from math import sqrt
 
 from .models import Observation, SurveillanceConfig, SurveillanceSignal
-
-
-MAX_HISTORICAL_RESULTS = 100_000
 
 
 def analyze(
@@ -27,6 +25,7 @@ def analyze(
     Latest-only analysis evaluates one week per series without iterating through
     its entire calendar history. Historical mode is capped to bound memory use.
     """
+    max_historical_results = 100_000
     if config is not None and not isinstance(config, SurveillanceConfig):
         raise TypeError("config must be a SurveillanceConfig instance or None")
     if not isinstance(latest_only, bool):
@@ -73,10 +72,10 @@ def analyze(
         week_count = (latest_week - first_week).days // 7 + 1
 
         if latest_only:
-            week_indices: range | tuple[int] = (week_count - 1,)
+            week_indices: Iterable[int] = (week_count - 1,)
         else:
             historical_result_count += week_count
-            if historical_result_count > MAX_HISTORICAL_RESULTS:
+            if historical_result_count > max_historical_results:
                 raise ValueError(
                     f"historical analysis would produce more than "
                     f"{MAX_HISTORICAL_RESULTS:,} results; narrow the date range "
