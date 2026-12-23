@@ -1,10 +1,12 @@
-"""
-DAWN_Disease_Pattern_Surveillance_and_Early_Warning_Network
-"""
+"""Compatibility entry point for running DAWN from a source checkout."""
 
-def main():
-    print("Project initialized successfully.")
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+
+from dawn.cli import main  # noqa: E402
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
